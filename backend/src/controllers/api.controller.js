@@ -131,19 +131,67 @@ export const auth = {
     await Session.updateMany({ user: user._id, revokedAt: null }, { $set: { revokedAt: new Date(), revokedReason: 'password_change' } }); clearAuthCookies(res);
     return sendSuccess(res, { ok: true });
   },
-  forgot: async (req, res) => {
-    const user = await User.findOne({ email: req.validated.body.email }).select('+passwordResetTokenHash');
-    if (user) {
-      const token = randomBytes(32).toString('base64url'); user.passwordResetTokenHash = hashToken(token); user.passwordResetExpiresAt = new Date(Date.now() + getConfig().PASSWORD_RESET_TTL_MINUTES * 60_000); await user.save();
-      const url = `${getConfig().CLIENT_URL}/reset-password?token=${token}`;
-      if (getConfig().EMAIL_TRANSPORT === 'log') logger.info({ email: user.email, resetUrl: url }, 'Password reset email (development transport)');
-      else {
-        const nodemailer = await import('nodemailer'); const transport = nodemailer.createTransport({ host: getConfig().SMTP_HOST, port: getConfig().SMTP_PORT, secure: getConfig().SMTP_SECURE, auth: getConfig().SMTP_USER ? { user: getConfig().SMTP_USER, pass: getConfig().SMTP_PASS } : undefined });
-        await transport.sendMail({ from: getConfig().EMAIL_FROM, to: user.email, subject: 'Reset your Taskly password', text: `Reset your password: ${url}` });
+ 
+forgot: async (req, res) => {
+  const user = await User.findOne({
+    email: req.validated.body.email,
+  }).select('+passwordResetTokenHash');
+
+  if (user) {
+    const token = randomBytes(32).toString('base64url');
+
+    user.passwordResetTokenHash = hashToken(token);
+    user.passwordResetExpiresAt = new Date(
+      Date.now() + getConfig().PASSWORD_RESET_TTL_MINUTES * 60_000
+    );
+
+    await user.save();
+
+    const url = `${getConfig().CLIENT_URL}/reset-password?token=${token}`;
+
+    if (getConfig().EMAIL_TRANSPORT === 'log') {
+      logger.info(
+        { email: user.email, resetUrl: url },
+        'Password reset email (development transport)'
+      );
+    } else {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: 'Taskly <onboarding@resend.dev>',
+          to: [user.email],
+          subject: 'Reset your Taskly password',
+          text: `Reset your password using this link: ${url}`,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+
+        logger.error(
+          {
+            status: response.status,
+            error: errorData.message,
+          },
+          'Resend password reset email failed'
+        );
+
+        throw new ApiError(
+          502,
+          'EMAIL_SEND_FAILED',
+          'Password reset email could not be sent.'
+        );
       }
     }
-    return sendSuccess(res, { accepted: true });
-  },
+  }
+
+  return sendSuccess(res, { accepted: true });
+},
+
   reset: async (req, res) => {
     const { token, password } = req.validated.body;
     const user = await User.findOne({ passwordResetTokenHash: hashToken(token), passwordResetExpiresAt: { $gt: new Date() } }).select('+passwordHash +passwordResetTokenHash +passwordResetExpiresAt');
