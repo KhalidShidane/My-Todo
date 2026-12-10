@@ -1,0 +1,556 @@
+/*
+ * Taskly design system — tokens, themes, typography.
+ * Tailwind CSS v4 (CSS-first). Components use semantic utilities (bg-card, text-muted-foreground…)
+ * mapped below, so they need no dark: variants — the .dark class swaps the variables.
+ */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Semantic tokens → Tailwind utilities ---------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-text: var(--destructive-text);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-warning-soft: var(--warning-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-priority-low: var(--priority-low);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-high: var(--priority-high);
+  --color-priority-urgent: var(--priority-urgent);
+
+  --font-sans: "Poppins", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-scale-in: scale-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-slide-in-left: slide-in-left 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-slide-up: slide-up 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* ---------- Accent hues (selectable in Settings → Appearance) ---------- */
+:root { --accent-h: 291; --accent-c: 0.22; }
+[data-accent="purple"] { --accent-h: 291; --accent-c: 0.22; }
+[data-accent="blue"] { --accent-h: 258; --accent-c: 0.2; }
+[data-accent="cyan"] { --accent-h: 211; --accent-c: 0.15; }
+
+/* ---------- Light theme ---------- */
+:root {
+  color-scheme: light;
+  --background: oklch(0.984 0.002 265);
+  --foreground: oklch(0.2 0.017 265);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --primary: oklch(0.52 var(--accent-c) var(--accent-h));
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-text: oklch(0.5 var(--accent-c) var(--accent-h));
+  --primary-soft: oklch(0.95 calc(var(--accent-c) * 0.2) var(--accent-h));
+  --secondary: oklch(0.962 0.004 265);
+  --secondary-foreground: oklch(0.27 0.015 265);
+  --muted: oklch(0.967 0.003 265);
+  --muted-foreground: oklch(0.5 0.016 265);
+  --accent: oklch(0.958 0.005 265);
+  --border: oklch(0.918 0.005 265);
+  --input: oklch(0.875 0.007 265);
+  --ring: oklch(0.6 var(--accent-c) var(--accent-h));
+  --destructive: oklch(0.55 0.2 26);
+  --destructive-text: oklch(0.51 0.19 26);
+  --destructive-soft: oklch(0.96 0.025 20);
+  --success: oklch(0.6 0.14 158);
+  --success-text: oklch(0.47 0.11 158);
+  --success-soft: oklch(0.96 0.03 160);
+  --warning: oklch(0.75 0.15 75);
+  --warning-text: oklch(0.5 0.11 60);
+  --warning-soft: oklch(0.97 0.04 85);
+  --sidebar: oklch(0.976 0.003 265);
+  --sidebar-foreground: oklch(0.3 0.015 265);
+  --sidebar-border: oklch(0.925 0.005 265);
+  --sidebar-accent: oklch(0.935 0.008 265);
+  /* Priority inks (icons/text on surfaces) */
+  --priority-low: oklch(0.58 0.14 211);
+  --priority-medium: oklch(0.52 0.19 258);
+  --priority-high: oklch(0.53 0.21 291);
+  --priority-urgent: oklch(0.43 0.2 278);
+  /* Chart series — validated with the dataviz palette validator (light surface #ffffff) */
+  --chart-1: #493fea;
+  --chart-2: #a922ee;
+  --chart-low: #16b9e4;
+  --chart-medium: #347deb;
+  --chart-high: #72d5ea;
+  --chart-urgent: #6327ce;
+  --chart-grid: oklch(0.93 0.004 265);
+  --elevation-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --elevation-sm: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.05);
+  --elevation-md: 0 6px 16px -4px rgb(15 23 42 / 0.1), 0 2px 4px -2px rgb(15 23 42 / 0.05);
+  --elevation-lg: 0 20px 40px -12px rgb(15 23 42 / 0.2), 0 4px 10px -4px rgb(15 23 42 / 0.06);
+}
+
+/* ---------- Dark theme ---------- */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.155 0.006 265);
+  --foreground: oklch(0.955 0.003 265);
+  --card: oklch(0.19 0.007 265);
+  --popover: oklch(0.215 0.008 265);
+  --primary: oklch(0.55 var(--accent-c) var(--accent-h));
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-text: oklch(0.76 calc(var(--accent-c) * 0.65) var(--accent-h));
+  --primary-soft: oklch(0.27 calc(var(--accent-c) * 0.3) var(--accent-h));
+  --secondary: oklch(0.24 0.008 265);
+  --secondary-foreground: oklch(0.9 0.004 265);
+  --muted: oklch(0.225 0.007 265);
+  --muted-foreground: oklch(0.71 0.012 265);
+  --accent: oklch(0.255 0.009 265);
+  --border: oklch(0.28 0.008 265);
+  --input: oklch(0.34 0.01 265);
+  --ring: oklch(0.68 calc(var(--accent-c) * 0.8) var(--accent-h));
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-text: oklch(0.74 0.15 22);
+  --destructive-soft: oklch(0.27 0.06 22);
+  --success: oklch(0.66 0.14 158);
+  --success-text: oklch(0.78 0.12 160);
+  --success-soft: oklch(0.26 0.045 160);
+  --warning: oklch(0.78 0.14 75);
+  --warning-text: oklch(0.84 0.12 80);
+  --warning-soft: oklch(0.28 0.05 75);
+  --sidebar: oklch(0.17 0.006 265);
+  --sidebar-foreground: oklch(0.86 0.006 265);
+  --sidebar-border: oklch(0.255 0.008 265);
+  --sidebar-accent: oklch(0.245 0.009 265);
+  --priority-low: oklch(0.78 0.1 211);
+  --priority-medium: oklch(0.75 0.12 258);
+  --priority-high: oklch(0.81 0.14 291);
+  --priority-urgent: oklch(0.72 0.17 278);
+  /* Chart series — validated for the dark surface */
+  --chart-1: #806bff;
+  --chart-2: #c356f1;
+  --chart-low: #52d0ed;
+  --chart-medium: #64a9ff;
+  --chart-high: #91e0ee;
+  --chart-urgent: #aa73ff;
+  --chart-grid: oklch(0.27 0.007 265);
+  --elevation-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --elevation-sm: 0 1px 3px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --elevation-md: 0 8px 20px -6px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.35);
+  --elevation-lg: 0 24px 48px -12px rgb(0 0 0 / 0.6), 0 4px 12px -4px rgb(0 0 0 / 0.4);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(8 10 15 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+  .dark input[type="date"]::-webkit-calendar-picker-indicator,
+  .dark input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+/* ---------- Typography scale ---------- */
+@utility text-display {
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+@utility text-page-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+@utility text-section-title {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility text-body {
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+@utility text-small {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+@utility text-label {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 550;
+}
+@utility text-overline {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@utility text-stat {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Brand wordmark (sidebar and public header logo) ---------- */
+.brand-wordmark {
+  background: linear-gradient(100deg, #b51fef 0%, #493fea 52%, #16b9e4 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Sign-in screen: split card with illustration ---------- */
+.login-shell {
+  --login-accent: #5b3cf6;
+  --login-accent-text: #5a37f0;
+  --login-input-bg: #f4f4fd;
+  --login-input-border: #e2e3f3;
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgb(124 92 255 / 0.09), transparent 42%),
+    radial-gradient(ellipse at 92% 92%, rgb(56 160 255 / 0.09), transparent 42%),
+    #f6f6fc;
+}
+.dark .login-shell {
+  --login-accent-text: #ab9cff;
+  --login-input-bg: rgb(255 255 255 / 0.045);
+  --login-input-border: rgb(255 255 255 / 0.1);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgb(124 92 255 / 0.14), transparent 42%),
+    radial-gradient(ellipse at 92% 92%, rgb(56 160 255 / 0.1), transparent 42%),
+    var(--background);
+}
+.login-card {
+  display: grid;
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border: 1px solid rgb(110 100 210 / 0.08);
+  border-radius: 2.25rem;
+  background: var(--card);
+  box-shadow: 0 32px 80px -36px rgb(64 52 160 / 0.32), 0 2px 10px rgb(40 30 90 / 0.05);
+  animation: scale-in 280ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.dark .login-card { border-color: var(--border); box-shadow: 0 32px 80px -36px rgb(0 0 0 / 0.7); }
+.login-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 6vw, 3rem) clamp(1.5rem, 6vw, 2.75rem);
+}
+.login-art { display: none; position: relative; }
+.login-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+@media (min-width: 1024px) {
+  /* Compact card. The art column reserves the illustration's own height (::before spacer) and
+     still stretches with the form, so the picture scales down rather than being cut off. */
+  .login-card { width: min(100%, 52rem); border-radius: 1.75rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .login-form-panel { padding: 1.75rem 2.25rem; }
+  .login-art { display: block; }
+  .login-art::before { display: block; padding-top: calc(776 / 825 * 100%); content: ""; }
+  .login-art img { object-position: 50% 50%; }
+}
+
+.login-brand { display: inline-flex; align-items: center; gap: 0.75rem; align-self: flex-start; border-radius: 1rem; text-decoration: none; }
+.login-brand-mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: linear-gradient(140deg, #6a3df5 0%, #4f5ff7 55%, #27a6f8 100%);
+  box-shadow: 0 10px 22px -10px rgb(80 70 240 / 0.7), inset 0 1px rgb(255 255 255 / 0.25);
+  color: #fff;
+}
+.login-brand-mark svg { width: 1.55rem; height: 1.55rem; stroke-width: 3.4; }
+.login-brand-name { display: block; color: var(--foreground); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.login-brand-tagline { display: block; margin-top: 0.15rem; color: var(--muted-foreground); font-size: 0.85rem; }
+
+.login-heading { margin: clamp(2rem, 5vh, 3.25rem) 0 1.75rem; }
+.login-heading h1 { color: var(--foreground); font-size: 1.65rem; font-weight: 750; letter-spacing: -0.035em; line-height: 1.15; }
+.login-heading p { margin-top: 0.3rem; color: var(--muted-foreground); font-size: 0.9rem; }
+
+.login-form { display: flex; flex-direction: column; gap: 0.9rem; }
+/* Labels stay available to screen readers but are visually hidden, as in the design. */
+.login-field > div:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.login-field input {
+  height: 3.4rem;
+  padding-left: 3.25rem;
+  border: 1px solid var(--login-input-border);
+  border-radius: 999px;
+  background: var(--login-input-bg);
+  color: var(--foreground);
+  font-size: 0.9rem;
+  box-shadow: none;
+}
+.login-field input::placeholder { color: var(--muted-foreground); opacity: 0.85; }
+.login-field input:focus-visible { border-color: var(--login-accent); background: var(--card); box-shadow: 0 0 0 4px rgb(91 60 246 / 0.14); }
+.login-field input[aria-invalid="true"] { border-color: var(--destructive); }
+.login-field .relative > svg:first-child { left: 1.25rem; width: 1.2rem; height: 1.2rem; color: var(--muted-foreground); }
+.login-field .relative > div:last-child { right: 0.6rem; }
+.login-field button { color: var(--muted-foreground); }
+.login-field button:hover { color: var(--foreground); }
+.login-field p[role="alert"] { padding-left: 1.25rem; }
+.login-forgot { align-self: flex-end; margin: -0.25rem 0.75rem 0 0; color: var(--muted-foreground); font-size: 0.78rem; text-decoration: none; }
+.login-forgot:hover { color: var(--login-accent-text); text-decoration: underline; }
+
+.login-submit.login-submit {
+  height: 3.4rem;
+  margin-top: 0.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b3cf6 0%, #4e63f8 50%, #24a5f8 100%);
+  box-shadow: 0 14px 26px -12px rgb(80 70 240 / 0.6);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: filter 160ms, box-shadow 160ms, transform 160ms;
+}
+.login-submit.login-submit:hover { filter: brightness(1.07) saturate(1.05); box-shadow: 0 18px 30px -12px rgb(80 70 240 / 0.7); }
+.login-submit.login-submit:active { transform: translateY(1px); }
+.login-submit.login-submit svg { width: 1.25rem; height: 1.25rem; transition: transform 160ms; }
+.login-submit.login-submit:hover svg:last-child { transform: translateX(3px); }
+
+.login-register { margin-top: 1.4rem; color: var(--muted-foreground); font-size: 0.85rem; text-align: center; }
+.login-register a { display: inline-flex; align-items: center; gap: 0.2rem; margin-left: 0.35rem; color: var(--login-accent-text); font-weight: 650; text-decoration: none; }
+.login-register a svg { width: 1rem; height: 1rem; transition: transform 160ms; }
+.login-register a:hover svg { transform: translateX(3px); }
+.login-register a:hover { text-decoration: underline; }
+/* ---------- Registration screen: art panel left, boxed fields right ---------- */
+.register-card { width: min(100%, 30rem); }
+.register-art { display: none; }
+.register-form-panel { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.75rem, 6vw, 2.5rem) clamp(1.25rem, 6vw, 2.25rem); }
+.register-mobile-brand { margin-bottom: 1.25rem; }
+.register-heading h1 { color: var(--foreground); font-size: 1.45rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.2; }
+.register-heading p { margin-top: 0.25rem; color: var(--muted-foreground); font-size: 0.85rem; }
+.register-form { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.1rem; }
+
+.reg-box {
+  display: flex;
+  min-height: 3.1rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.95rem;
+  border: 1px solid var(--login-input-border);
+  border-radius: 0.9rem;
+  background: var(--login-input-bg);
+  cursor: text;
+  transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+}
+.reg-box:focus-within { border-color: var(--login-accent); background: var(--card); box-shadow: 0 0 0 4px rgb(91 60 246 / 0.12); }
+.reg-box-invalid { border-color: var(--destructive); }
+.reg-box-icon { width: 1.05rem; height: 1.05rem; flex-shrink: 0; color: var(--muted-foreground); }
+.reg-box-divider { width: 1px; align-self: stretch; margin: 0.2rem 0; background: var(--login-input-border); }
+.reg-box-body { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+/* Labels are visually hidden (only the placeholder shows) but still read by screen readers. */
+.reg-box-body label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.reg-input { width: 100%; padding: 0; border: 0; outline: none; background: transparent; color: var(--foreground); font-size: 0.84rem; line-height: 1.25rem; }
+.reg-input::placeholder { color: var(--muted-foreground); font-size: 0.72rem; font-weight: 300; opacity: 0.5; }
+.reg-eye { display: inline-flex; width: 2rem; height: 2rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 0.5rem; color: var(--muted-foreground); }
+.reg-eye:hover { background: var(--accent); color: var(--foreground); }
+.reg-eye svg { width: 1rem; height: 1rem; }
+.reg-hint, .reg-error { margin: 0.25rem 0 0 0.9rem; font-size: 0.72rem; }
+.reg-hint { color: var(--muted-foreground); }
+.reg-error { color: var(--destructive-text); }
+.register-terms { margin-top: 0.15rem; font-size: 0.78rem; }
+.register-terms label span { font-size: 0.78rem; }
+
+.register-submit.register-submit {
+  height: 2.8rem;
+  margin-top: 0.3rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: linear-gradient(90deg, #6a3df5 0%, #5b4ef6 100%);
+  box-shadow: 0 12px 24px -12px rgb(90 60 240 / 0.6);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.register-submit.register-submit:hover { filter: brightness(1.07); }
+.register-submit.register-submit svg { width: 1.05rem; height: 1.05rem; }
+
+.register-art {
+  position: relative;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 2rem 2.25rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(167 150 255 / 0.32), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgb(120 170 255 / 0.28), transparent 50%),
+    linear-gradient(165deg, #f1f0ff 0%, #e6e5fd 55%, #e3eafd 100%);
+}
+.dark .register-art {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(124 92 255 / 0.22), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgb(56 120 255 / 0.18), transparent 50%),
+    linear-gradient(165deg, #1b1a2e 0%, #17172a 100%);
+}
+.register-art .login-brand-tagline { color: #5b3cf6; }
+.dark .register-art .login-brand-tagline { color: #ab9cff; }
+.register-title { margin-top: 1.6rem; color: var(--foreground); font-size: 1.6rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.2; }
+.register-title-accent { position: relative; display: inline-block; color: #5b3cf6; }
+.dark .register-title-accent { color: #ab9cff; }
+.register-title-accent svg { position: absolute; right: 0; bottom: -0.35rem; left: 0; width: 100%; height: 0.55rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 3; }
+.register-lead { margin-top: 0.85rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.45; }
+.register-illustration {
+  display: block;
+  width: 100%;
+  max-height: 18rem;
+  margin: 0.5rem auto 0;
+  object-fit: contain;
+  /* Fade every edge to transparent so the picture blends into the panel in light and dark mode. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
+.register-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: auto; padding-top: 1rem; }
+.register-features li { display: flex; align-items: center; gap: 0.45rem; padding: 0 0.5rem; color: var(--foreground); font-size: 0.75rem; font-weight: 550; line-height: 1.2; }
+.register-features li + li { border-left: 1px solid rgb(110 100 210 / 0.22); }
+.register-features li:first-child { padding-left: 0; }
+.register-features svg { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+.register-features li:nth-child(3) svg { fill: currentColor; }
+
+@media (min-width: 1024px) {
+  .register-card.register-card { width: min(100%, 58rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .register-art { display: flex; }
+  .register-form-panel { padding: 2.25rem 2.5rem; }
+  .register-mobile-brand { display: none; }
+}
+
+/* Compact sizes on desktop (kept after the base rules so they take effect). */
+@media (min-width: 1024px) {
+  .login-brand-mark { width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; }
+  .login-brand-mark svg { width: 1.4rem; height: 1.4rem; }
+  .login-brand-name { font-size: 1.2rem; }
+  .login-brand-tagline { font-size: 0.78rem; }
+  .login-heading { margin: 1.4rem 0 1.15rem; }
+  .login-heading h1 { font-size: 1.5rem; }
+  .login-heading p { font-size: 0.85rem; }
+  .login-form { gap: 0.65rem; }
+  .login-field input, .login-submit.login-submit { height: 2.7rem; }
+  .login-field .relative > svg:first-child { left: 1.1rem; width: 1.05rem; height: 1.05rem; }
+  .login-field input { padding-left: 2.8rem; font-size: 0.85rem; }
+  .login-field .relative > svg:first-child { width: 1rem; height: 1rem; }
+  .login-submit.login-submit { font-size: 0.875rem; }
+  .login-submit.login-submit svg { width: 1.05rem; height: 1.05rem; }
+  .login-forgot { font-size: 0.75rem; }
+  .login-register { margin-top: 1rem; font-size: 0.8rem; }
+  .login-register a svg { width: 0.875rem; height: 0.875rem; }
+}
